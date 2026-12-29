@@ -1,0 +1,6 @@
+{
+  "name": "Paperline",
+  "description": "Free, zero-signup browser PDF editor, file toolkit, and AI-powered automated workflow studio. Edit existing text in place, remove empty space automatically, convert, compress, organize, and automate document pipelines locally.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

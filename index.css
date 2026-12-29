@@ -1,0 +1,360 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --ink: #0f172a;
+    --muted: #566175;
+    --line: #e2e8f0;
+    --line-strong: #cbd5e1;
+    --brand: #4f46e5;
+    --brand-600: #4338ca;
+    --brand-50: #eef2ff;
+    --brand-100: #e0e7ff;
+    --violet: #7c3aed;
+    --pink: #db2777;
+    --amber: #f59e0b;
+    --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+    --font-sans: "Figtree", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .dark {
+    --bg: #101230;
+    --surface: #171a42;
+    --surface-2: #1d2152;
+    --ink: #eef2ff;
+    --muted: #a5b4fc;
+    --line: rgba(129, 140, 248, 0.2);
+    --line-strong: rgba(129, 140, 248, 0.34);
+    --brand: #818cf8;
+    --brand-600: #6366f1;
+    --brand-50: rgba(129, 140, 248, 0.14);
+    --brand-100: rgba(129, 140, 248, 0.22);
+    --violet: #a78bfa;
+    --pink: #f472b6;
+    --amber: #ffce3c;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature ComeOnPDF Gradient Typography & Primary Buttons */
+.cop-grad-text {
+  background: linear-gradient(120deg, #4f46e5, #7c3aed 58%, #db2777);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .cop-grad-text {
+  background: linear-gradient(120deg, #8bbaff, #b5a4ff 55%, #f472b6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.cop-btn-primary,
+.btn-primary {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: #ffffff;
+  border: 0;
+  box-shadow: 0 8px 24px rgba(79, 70, 229, 0.34);
+  transition: transform 0.18s var(--ease), box-shadow 0.2s var(--ease), filter 0.2s var(--ease);
+}
+
+.cop-btn-primary:hover:not(:disabled),
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(79, 70, 229, 0.44);
+  filter: brightness(1.05);
+}
+
+.cop-btn-primary:active:not(:disabled),
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.cop-logo-mark {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.38);
+}
+
+.cop-band {
+  background: linear-gradient(135deg, #eef2ff, #faf5ff);
+  border: 1px solid #e0e7ff;
+}
+
+.dark .cop-band {
+  background: linear-gradient(135deg, #181c47, #261b52);
+  border: 1px solid rgba(129, 140, 248, 0.24);
+}
+
+/* Signature ComeOnPDF Card Hover Micro-Interactions */
+.cop-card,
+.saas-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 12px rgba(15, 23, 42, 0.04);
+  transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), border-color 0.22s var(--ease);
+}
+
+.cop-card:hover,
+.saas-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(79, 70, 229, 0.15);
+  border-color: var(--brand);
+}
+
+.cop-card-icon,
+.saas-card-icon {
+  background: var(--brand-50);
+  color: var(--brand);
+  border: 1px solid transparent;
+  transition: background 0.22s var(--ease), color 0.22s var(--ease), transform 0.22s var(--ease);
+}
+
+.cop-card:hover .cop-card-icon,
+.saas-card:hover .saas-card-icon {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: #ffffff;
+  transform: rotate(-6deg) scale(1.06);
+}
+
+.cop-card-arrow {
+  color: var(--brand);
+  transition: transform 0.22s var(--ease);
+}
+
+.cop-card:hover .cop-card-arrow {
+  transform: translateX(5px);
+}
+
+/* Soft Ambient Floating Blobs */
+@keyframes copFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(18px, -16px) scale(1.05); }
+}
+
+.cop-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(78px);
+  pointer-events: none;
+  animation: copFloat 13s ease-in-out infinite;
+}
+
+.drafting-grid {
+  background-image:
+    linear-gradient(to right, rgba(79, 70, 229, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(79, 70, 229, 0.055) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+.dark .drafting-grid {
+  background-image:
+    linear-gradient(to right, rgba(129, 140, 248, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(129, 140, 248, 0.08) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+.gap-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(79, 70, 229, 0.22),
+    rgba(79, 70, 229, 0.22) 6px,
+    rgba(124, 58, 237, 0.06) 6px,
+    rgba(124, 58, 237, 0.06) 12px
+  );
+}
+
+/* Cinematic 3-Act Opening Curtain (Compositor-Only Transforms, Opacity & Clip-Path) */
+@keyframes introGridDrift {
+  0% { transform: perspective(900px) rotateX(62deg) translate3d(0, 0, 0); opacity: 0; }
+  35% { opacity: 0.45; }
+  100% { transform: perspective(900px) rotateX(62deg) translate3d(0, 90px, 0); opacity: 0.16; }
+}
+
+@keyframes introOrbPulse {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.38; }
+  50% { transform: translate3d(0, -18px, 0) scale(1.1); opacity: 0.62; }
+}
+
+@keyframes introParticleFloat {
+  0% { transform: translate3d(0, 26px, 0) scale(0.6); opacity: 0; }
+  25% { opacity: 0.7; }
+  75% { opacity: 0.45; }
+  100% { transform: translate3d(0, -68px, 0) scale(1); opacity: 0; }
+}
+
+@keyframes introSheetBack {
+  0% { transform: perspective(1200px) translate3d(-110px, 70px, -180px) rotateZ(-22deg) rotateY(32deg) scale(0.75); opacity: 0; }
+  100% { transform: perspective(1200px) translate3d(26px, -10px, -24px) rotateZ(9deg) rotateY(-10deg) scale(0.96); opacity: 0.92; }
+}
+
+@keyframes introSheetMid {
+  0% { transform: perspective(1200px) translate3d(120px, 50px, -140px) rotateZ(18deg) rotateY(-28deg) scale(0.78); opacity: 0; }
+  100% { transform: perspective(1200px) translate3d(-20px, 8px, -12px) rotateZ(-7deg) rotateY(8deg) scale(0.98); opacity: 0.96; }
+}
+
+@keyframes introSheetFront {
+  0% { transform: perspective(1200px) translate3d(0, 64px, 120px) rotateX(24deg) scale(0.8); opacity: 0; }
+  62% { transform: perspective(1200px) translate3d(0, -6px, 0) rotateX(-2deg) scale(1.02); opacity: 1; }
+  100% { transform: perspective(1200px) translate3d(0, 0, 0) rotateX(0deg) scale(1); opacity: 1; }
+}
+
+@keyframes introLaserScan {
+  0% { transform: translate3d(0, -8px, 0); opacity: 0; }
+  18% { opacity: 1; }
+  85% { opacity: 0.9; }
+  100% { transform: translate3d(0, 146px, 0); opacity: 0; }
+}
+
+@keyframes introInkDraw {
+  0% { stroke-dashoffset: 180; opacity: 0; }
+  15% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+
+@keyframes introRingExpand {
+  0% { transform: scale(0.45); opacity: 0.85; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+@keyframes introBrandMask {
+  0% { clip-path: inset(0 100% 0 0); transform: translate3d(0, 8px, 0); opacity: 0.2; }
+  100% { clip-path: inset(0 0% 0 0); transform: translate3d(0, 0, 0); opacity: 1; }
+}
+
+@keyframes introSheenSweep {
+  0% { transform: translate3d(-120%, 0, 0) skewX(-18deg); opacity: 0; }
+  30% { opacity: 0.9; }
+  100% { transform: translate3d(240%, 0, 0) skewX(-18deg); opacity: 0; }
+}
+
+@keyframes introProgressFill {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+
+@keyframes introShutterTop {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(0, -100%, 0); }
+}
+
+@keyframes introShutterBottom {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(0, 100%, 0); }
+}
+
+@keyframes introStageExit {
+  0% { transform: scale(1); opacity: 1; filter: blur(0px); }
+  100% { transform: scale(1.06); opacity: 0; filter: blur(8px); }
+}
+
+@keyframes introWordmark {
+  0% { transform: translate3d(0, 14px, 0); opacity: 0; }
+  100% { transform: translate3d(0, 0, 0); opacity: 1; }
+}
+
+@keyframes studioReveal {
+  0% { transform: translate3d(0, 10px, 0); opacity: 0; }
+  100% { transform: translate3d(0, 0, 0); opacity: 1; }
+}
+
+@keyframes shimmerLine {
+  0% { opacity: 0.4; }
+  50% { opacity: 0.9; }
+  100% { opacity: 0.4; }
+}
+
+.intro-grid {
+  background-image:
+    linear-gradient(to right, rgba(129, 140, 248, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(129, 140, 248, 0.16) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 60% 55% at 50% 50%, #000 10%, transparent 78%);
+  animation: introGridDrift 3.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.intro-orb { animation: introOrbPulse 3.6s ease-in-out infinite; }
+.intro-particle { animation: introParticleFloat 2.8s ease-out infinite; }
+.intro-sheet-back { animation: introSheetBack 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both; }
+.intro-sheet-mid { animation: introSheetMid 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both; }
+.intro-sheet-front { animation: introSheetFront 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both; }
+.intro-laser-scan { animation: introLaserScan 0.85s cubic-bezier(0.4, 0, 0.2, 1) 0.42s both; }
+.intro-ink-draw { stroke-dasharray: 180; stroke-dashoffset: 180; animation: introInkDraw 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.62s forwards; }
+.intro-ring-expand { animation: introRingExpand 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.intro-brand-mask { animation: introBrandMask 0.68s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.intro-sheen-sweep { animation: introSheenSweep 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both; }
+.intro-wordmark-enter { animation: introWordmark 0.56s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.intro-progress-fill { transform-origin: left center; animation: introProgressFill 2.35s cubic-bezier(0.25, 0.8, 0.3, 1) forwards; }
+.intro-shutter-top-exit { animation: introShutterTop 0.58s cubic-bezier(0.76, 0, 0.24, 1) forwards; }
+.intro-shutter-bottom-exit { animation: introShutterBottom 0.58s cubic-bezier(0.76, 0, 0.24, 1) forwards; }
+.intro-stage-exit { animation: introStageExit 0.46s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+.animate-reveal { animation: studioReveal 0.4s var(--ease) both; }
+.animate-shimmer { animation: shimmerLine 1.4s ease-in-out infinite; }
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(79, 70, 229, 0.24); border-radius: 9999px; }
+.dark ::-webkit-scrollbar-thumb { background: rgba(129, 140, 248, 0.32); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cop-blob,
+  .intro-grid,
+  .intro-orb,
+  .intro-particle,
+  .intro-sheet-back,
+  .intro-sheet-mid,
+  .intro-sheet-front,
+  .intro-laser-scan,
+  .intro-ink-draw,
+  .intro-ring-expand,
+  .intro-brand-mask,
+  .intro-sheen-sweep,
+  .intro-wordmark-enter,
+  .intro-progress-fill,
+  .intro-shutter-top-exit,
+  .intro-shutter-bottom-exit,
+  .intro-stage-exit,
+  .animate-reveal,
+  .animate-shimmer {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

@@ -1,0 +1,350 @@
+import type { ToolDefinition, WorkflowBlueprint } from './types';
+
+export const TOOLS_CATALOG: ToolDefinition[] = [
+  // Flagship
+  {
+    id: 'edit-pdf',
+    name: 'Edit PDF Studio',
+    shortDesc: 'Edit existing text in place, remove empty space, draw, sign, redact, add forms and links.',
+    category: 'edit-security',
+    actionType: 'editor',
+  },
+  {
+    id: 'ai-workflow',
+    name: 'AI Workflow Builder',
+    shortDesc: 'Describe any document pipeline in plain English and execute every step automatically.',
+    category: 'organize',
+    actionType: 'workflow',
+  },
+
+  // Organize & Optimize
+  {
+    id: 'merge-pdf',
+    name: 'Merge PDF',
+    shortDesc: 'Combine multiple PDFs and reorder files before merging into a single clean document.',
+    category: 'organize',
+    actionType: 'runner',
+  },
+  {
+    id: 'split-pdf',
+    name: 'Split PDF',
+    shortDesc: 'Split by custom page ranges or burst every single page into a downloadable ZIP.',
+    category: 'organize',
+    actionType: 'runner',
+  },
+  {
+    id: 'remove-pages',
+    name: 'Remove Pages',
+    shortDesc: 'Visually pick unwanted pages from the thumbnail grid and delete them cleanly.',
+    category: 'organize',
+    actionType: 'runner',
+  },
+  {
+    id: 'extract-pages',
+    name: 'Extract Pages',
+    shortDesc: 'Select specific pages or ranges and save them as a brand-new PDF document.',
+    category: 'organize',
+    actionType: 'runner',
+  },
+  {
+    id: 'reorder-rotate',
+    name: 'Reorder & Rotate',
+    shortDesc: 'Drag pages into any order, reverse stacks, or rotate individual sheets 90 degrees.',
+    category: 'organize',
+    actionType: 'runner',
+  },
+  {
+    id: 'compress-pdf',
+    name: 'Compress PDF',
+    shortDesc: 'Reduce PDF file size with light, balanced, strong, or grayscale optimization presets.',
+    category: 'organize',
+    actionType: 'runner',
+  },
+  {
+    id: 'remove-blank-pages',
+    name: 'Delete Blank Pages',
+    shortDesc: 'Automatically detect empty or near-blank scanned pages and remove them in one click.',
+    category: 'organize',
+    actionType: 'runner',
+  },
+  {
+    id: 'crop-whitespace',
+    name: 'Trim Empty Space',
+    shortDesc: 'Auto-crop empty white margins and collapse oversized blank vertical gaps inside pages.',
+    category: 'organize',
+    actionType: 'runner',
+  },
+
+  // Convert to PDF
+  {
+    id: 'images-to-pdf',
+    name: 'Images to PDF',
+    shortDesc: 'Turn JPG, PNG, and WebP photos into a properly sized A4, Letter, or fit-to-image PDF.',
+    category: 'convert-to',
+    actionType: 'runner',
+  },
+  {
+    id: 'text-to-pdf',
+    name: 'Markdown / Text to PDF',
+    shortDesc: 'Write or paste formatted text and Markdown and export a crisp paginated vector PDF.',
+    category: 'convert-to',
+    actionType: 'runner',
+  },
+  {
+    id: 'csv-to-pdf',
+    name: 'CSV / JSON to PDF Table',
+    shortDesc: 'Convert spreadsheet CSV or JSON arrays into styled, readable PDF report tables.',
+    category: 'convert-to',
+    actionType: 'runner',
+  },
+  {
+    id: 'invoice-generator',
+    name: 'Invoice Generator',
+    shortDesc: 'Build clean itemized invoices with taxes, discounts, and bank notes exported as PDF.',
+    category: 'convert-to',
+    actionType: 'runner',
+  },
+
+  // Convert from PDF
+  {
+    id: 'pdf-to-images',
+    name: 'PDF to Images',
+    shortDesc: 'Render every page as crisp PNG, JPG, or WebP at up to 3x resolution and download as ZIP.',
+    category: 'convert-from',
+    actionType: 'runner',
+  },
+  {
+    id: 'pdf-to-text',
+    name: 'PDF to Text / Markdown',
+    shortDesc: 'Extract selectable text page-by-page with instant copy and .txt or .md download.',
+    category: 'convert-from',
+    actionType: 'runner',
+  },
+  {
+    id: 'image-to-text',
+    name: 'PDF / Image to Text (OCR)',
+    shortDesc: 'Extract text from images, scans, and PDFs preserving exact font sizes, spacing, columns, and gaps.',
+    category: 'convert-from',
+    actionType: 'runner',
+    badge: 'Layout OCR',
+  },
+  {
+    id: 'pdf-to-html',
+    name: 'PDF to HTML',
+    shortDesc: 'Export structured semantic HTML markup from extracted document headings and paragraphs.',
+    category: 'convert-from',
+    actionType: 'runner',
+  },
+  {
+    id: 'contact-sheet',
+    name: 'Page Contact Sheet',
+    shortDesc: 'Combine multiple PDF pages onto one printable 2×2 or 3×3 overview sheet PDF.',
+    category: 'convert-from',
+    actionType: 'runner',
+  },
+
+  // Edit, Security & Markup
+  {
+    id: 'watermark-pdf',
+    name: 'Watermark PDF',
+    shortDesc: 'Stamp single or tiled diagonal watermarks with custom angle, color, size, and opacity.',
+    category: 'edit-security',
+    actionType: 'runner',
+  },
+  {
+    id: 'page-numbers',
+    name: 'Page Numbers & Bates',
+    shortDesc: 'Add custom numbering, prefixes, start index, and placement across selected pages.',
+    category: 'edit-security',
+    actionType: 'runner',
+  },
+  {
+    id: 'header-footer',
+    name: 'Header & Footer',
+    shortDesc: 'Stamp dynamic running titles, dates, and page counts at the top or bottom margins.',
+    category: 'edit-security',
+    actionType: 'runner',
+  },
+  {
+    id: 'sign-pdf',
+    name: 'Sign PDF',
+    shortDesc: 'Draw, type, or upload reusable signatures and place them precisely on any page.',
+    category: 'edit-security',
+    actionType: 'editor',
+  },
+  {
+    id: 'redact-pdf',
+    name: 'Redact PDF',
+    shortDesc: 'Permanently black out sensitive content and flatten output so text cannot be copied.',
+    category: 'edit-security',
+    actionType: 'editor',
+  },
+  {
+    id: 'metadata-editor',
+    name: 'Metadata Editor',
+    shortDesc: 'Inspect, update, or completely strip hidden author, title, keywords, and creator tags.',
+    category: 'edit-security',
+    actionType: 'runner',
+  },
+  {
+    id: 'flatten-pdf',
+    name: 'Flatten PDF',
+    shortDesc: 'Lock interactive form fields and annotations permanently into static document pages.',
+    category: 'edit-security',
+    actionType: 'runner',
+  },
+  {
+    id: 'compare-pdfs',
+    name: 'Compare PDFs',
+    shortDesc: 'Compare two PDF versions side by side with exact line-level text addition and removal diffs.',
+    category: 'edit-security',
+    actionType: 'runner',
+  },
+  {
+    id: 'grayscale-pdf',
+    name: 'Grayscale PDF',
+    shortDesc: 'Convert color documents into sharp black-and-white print-ready ink-saver PDFs.',
+    category: 'edit-security',
+    actionType: 'runner',
+  },
+  {
+    id: 'repair-pdf',
+    name: 'Repair / Rewrite PDF',
+    shortDesc: 'Re-parse object tables and rebuild a clean, normalized PDF structure.',
+    category: 'edit-security',
+    actionType: 'runner',
+  },
+
+  // TidyFile Power Utilities
+  {
+    id: 'batch-renamer',
+    name: 'Batch File Renamer',
+    shortDesc: 'Rename dozens of files using prefix, suffix, numbering, find/replace, case, or date rules.',
+    category: 'tidy-utils',
+    actionType: 'runner',
+  },
+  {
+    id: 'image-optimizer',
+    name: 'Image Compressor & Resizer',
+    shortDesc: 'Batch resize, convert between PNG/JPG/WebP, compress quality, and export as ZIP.',
+    category: 'tidy-utils',
+    actionType: 'runner',
+  },
+  {
+    id: 'qr-generator',
+    name: 'QR Code Studio',
+    shortDesc: 'Generate crisp high-resolution QR codes as SVG or PNG ready for PDFs and print.',
+    category: 'tidy-utils',
+    actionType: 'runner',
+  },
+  {
+    id: 'zip-studio',
+    name: 'ZIP Archive Studio',
+    shortDesc: 'Bundle multiple files into a ZIP archive or open and extract files inside any ZIP.',
+    category: 'tidy-utils',
+    actionType: 'runner',
+  },
+  {
+    id: 'file-inspector',
+    name: 'File & Duplicate Inspector',
+    shortDesc: 'Compute SHA-256 hashes, detect exact duplicate files, and inspect size and MIME details.',
+    category: 'tidy-utils',
+    actionType: 'runner',
+  },
+  {
+    id: 'ai-assistant',
+    name: 'AI Summarize & Rename',
+    shortDesc: 'Summarize documents, extract dates and totals, proofread edits, translate, and suggest filenames.',
+    category: 'tidy-utils',
+    actionType: 'runner',
+  },
+];
+
+export const TOOL_CATEGORIES: Array<{ id: ToolDefinition['category'] | 'all'; label: string }> = [
+  { id: 'all', label: 'All Tools' },
+  { id: 'organize', label: 'Organize & Clean' },
+  { id: 'edit-security', label: 'Edit & Markup' },
+  { id: 'convert-to', label: 'Convert to PDF' },
+  { id: 'convert-from', label: 'Convert from PDF' },
+  { id: 'tidy-utils', label: 'File Utilities' },
+];
+
+export const STARTER_WORKFLOWS: WorkflowBlueprint[] = [
+  {
+    id: 'preset-invoice-pack',
+    name: 'Clean & Pack Invoices',
+    description: 'Merge uploads, drop blank pages, remove empty space, stamp page numbers, and compress.',
+    outputFilename: 'invoices_packed.pdf',
+    rationale: 'Prepares multi-page invoice stacks for accounting archives with minimal blank space.',
+    steps: [
+      { id: 's1', type: 'merge', label: 'Merge Input Files', enabled: true, config: {} },
+      { id: 's2', type: 'remove_blank_pages', label: 'Remove Blank Pages', enabled: true, config: { threshold: 0.992 } },
+      { id: 's3', type: 'collapse_gaps', label: 'Collapse Vertical Gaps', enabled: true, config: { minGapPx: 38, keepGapPx: 14, sensitivity: 246 } },
+      { id: 's4', type: 'trim_margins', label: 'Trim Empty Margins', enabled: true, config: { paddingPt: 18, sensitivity: 245 } },
+      { id: 's5', type: 'page_numbers', label: 'Add Page Numbers', enabled: true, config: { position: 'bottom-right', format: 'Page {page} of {total}', startAt: 1, fontSize: 9 } },
+      { id: 's6', type: 'compress', label: 'Optimize Size', enabled: true, config: { quality: 0.78, scale: 1.4 } },
+    ],
+  },
+  {
+    id: 'preset-confidential-review',
+    name: 'Confidential Client Draft',
+    description: 'Replace Draft with Review, add diagonal watermark, strip hidden metadata, and flatten.',
+    outputFilename: 'client_review_confidential.pdf',
+    rationale: 'Safe external review package with clean text updates and zero embedded metadata.',
+    steps: [
+      { id: 'c1', type: 'find_replace', label: 'Update Draft Text', enabled: true, config: { find: 'DRAFT', replace: 'FOR REVIEW', caseSensitive: false } },
+      { id: 'c2', type: 'watermark', label: 'Stamp Confidential Watermark', enabled: true, config: { text: 'CONFIDENTIAL', opacity: 0.14, fontSize: 54, angle: -42, color: '#4f46e5', tiled: false } },
+      { id: 'c3', type: 'strip_metadata', label: 'Strip Metadata', enabled: true, config: {} },
+      { id: 'c4', type: 'page_numbers', label: 'Number Pages', enabled: true, config: { position: 'bottom-center', format: '{page} / {total}', startAt: 1, fontSize: 9 } },
+      { id: 'c5', type: 'flatten', label: 'Flatten Document', enabled: true, config: {} },
+    ],
+  },
+  {
+    id: 'preset-print-saver',
+    name: 'Ink-Saver Print Ready',
+    description: 'Drop blank pages, trim white borders, convert to crisp grayscale, and add compact footer.',
+    outputFilename: 'print_ready_bw.pdf',
+    rationale: 'Maximizes ink readability and eliminates wasted sheets before printing.',
+    steps: [
+      { id: 'p1', type: 'remove_blank_pages', label: 'Skip Blank Pages', enabled: true, config: { threshold: 0.99 } },
+      { id: 'p2', type: 'trim_margins', label: 'Crop White Borders', enabled: true, config: { paddingPt: 14, sensitivity: 242 } },
+      { id: 'p3', type: 'grayscale', label: 'Convert to Grayscale', enabled: true, config: { contrast: 1.1 } },
+      { id: 'p4', type: 'header_footer', label: 'Add Print Footer', enabled: true, config: { headerLeft: '', headerRight: '', footerLeft: 'Prepared with Paperline', footerRight: 'Page {page} of {total}' } },
+    ],
+  },
+  {
+    id: 'preset-tight-compact',
+    name: 'Aggressive Whitespace Cleanup',
+    description: 'Eliminate blank pages, collapse every large empty band, crop outer margins, and shrink size.',
+    outputFilename: 'compact_document.pdf',
+    rationale: 'Turns spacious exports or scans into ultra-compact, scroll-friendly packets.',
+    steps: [
+      { id: 'w1', type: 'remove_blank_pages', label: 'Delete Blank Sheets', enabled: true, config: { threshold: 0.993 } },
+      { id: 'w2', type: 'collapse_gaps', label: 'Collapse Empty Bands', enabled: true, config: { minGapPx: 32, keepGapPx: 12, sensitivity: 245 } },
+      { id: 'w3', type: 'trim_margins', label: 'Auto-Trim Margins', enabled: true, config: { paddingPt: 12, sensitivity: 244 } },
+      { id: 'w4', type: 'compress', label: 'Balanced Compression', enabled: true, config: { quality: 0.72, scale: 1.35 } },
+    ],
+  },
+];
+
+export const STEP_META: Record<
+  WorkflowBlueprint['steps'][number]['type'],
+  { label: string; category: string; summary: string }
+> = {
+  merge: { label: 'Merge Input Files', category: 'Organize', summary: 'Combine PDFs & images into one' },
+  remove_blank_pages: { label: 'Remove Blank Pages', category: 'Clean', summary: 'Detect and drop empty sheets' },
+  trim_margins: { label: 'Trim Empty Margins', category: 'Clean', summary: 'Crop outer whitespace bounds' },
+  collapse_gaps: { label: 'Collapse Vertical Gaps', category: 'Clean', summary: 'Cut oversized blank inner bands' },
+  rotate: { label: 'Rotate Pages', category: 'Organize', summary: 'Rotate 90°, 180°, or 270°' },
+  extract_range: { label: 'Extract Page Range', category: 'Organize', summary: 'Keep only chosen pages' },
+  reverse_pages: { label: 'Reverse Page Order', category: 'Organize', summary: 'Flip stack last-to-first' },
+  find_replace: { label: 'Find & Replace Text', category: 'Edit', summary: 'Modify existing document text' },
+  watermark: { label: 'Add Watermark', category: 'Markup', summary: 'Stamp single or tiled text' },
+  page_numbers: { label: 'Add Page Numbers', category: 'Markup', summary: 'Custom position and format' },
+  header_footer: { label: 'Header & Footer', category: 'Markup', summary: 'Dynamic running margins' },
+  grayscale: { label: 'Convert Grayscale', category: 'Optimize', summary: 'Ink-saving black & white' },
+  compress: { label: 'Compress PDF', category: 'Optimize', summary: 'Reduce output file size' },
+  flatten: { label: 'Flatten Forms', category: 'Security', summary: 'Lock interactive annotations' },
+  strip_metadata: { label: 'Strip Metadata', category: 'Security', summary: 'Wipe hidden document tags' },
+  set_metadata: { label: 'Set Metadata', category: 'Security', summary: 'Write title, author, subject' },
+};

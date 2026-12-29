@@ -1,0 +1,76 @@
+# Paperline
+
+> Paperline is a free, zero-signup, privacy-first browser PDF editor, 35-tool file utility hub, and AI-powered automated workflow studio. Core document editing, conversion, compression, and redaction run locally inside browser memory with zero watermarks, 65+ real working fonts, and exact WYSIWYG export parity.
+
+## Core Capabilities
+- **Edit PDF Studio (`/editor`)**: Edit existing PDF text directly in place with automatic background color matching, 65+ real working Google & vector fonts, global Find & Replace, freehand drawing, highlights, shapes, arrows, signatures (PNG/JPG/WebP + 65+ typed signature fonts), permanent rasterized redaction, watermarks (single & tiled), headers/footers, page numbers, stamps, notes, links, form fields, and a live Final Output Preview modal.
+- **Smart Suggestions Bar**: Scans opened PDFs locally to suggest one-click **Hide Sensitive Data** (phone numbers, emails, addresses, IDs), **Remove Empty Space**, **Delete Blank Pages**, and **Replace DRAFT/Year**, each with an instant **Undo** action.
+- **Remove Empty Space (`/tools/crop-whitespace`)**: 4-mode cleanup — collapse blank vertical gaps, auto-trim outer white margins, delete blank sheets, and drag custom manual crops.
+- **Exact WYSIWYG Export Engine**: Edits, overlays, signatures, arrows, rotations, gap collapses, crops, watermarks, headers/footers, and page numbers match the live preview pixel-for-pixel. Every standalone tool displays an exact canvas preview of the generated PDF bytes.
+- **AI PDF Workflow Builder (`/workflows`)**: Describe any multi-step PDF pipeline in plain English and execute merge, clean whitespace, find-replace, numbering, watermark, metadata stripping, grayscale, and compression locally.
+- **Fast Optional AI Assistant (`/tools/ai-assistant`)**: Summarize, extract entities, proofread, rewrite, translate, suggest filenames, and Q&A with instant caching.
+
+## Main Pages
+- [Home](/)
+- [Edit PDF Studio](/editor)
+- [AI Workflow Builder](/workflows)
+- [All 35 Tools Directory](/tools)
+- [Deep Features](/features)
+- [Pricing ($0 Free Forever)](/pricing)
+- [FAQ & Help](/faq)
+- [About Paperline](/about)
+- [Security & Local Privacy](/security)
+- [Changelog](/changelog)
+- [Privacy Policy](/privacy)
+- [Terms of Service](/terms)
+- [Cookie Policy](/cookies)
+
+## All 35 Free PDF & File Tools
+### Organize & Clean
+- [AI Workflow Builder](/workflows): Automate multi-step PDF pipelines locally.
+- [Merge PDF](/tools/merge-pdf): Combine multiple PDFs and PNG/JPG/WebP images in any order.
+- [Split PDF](/tools/split-pdf): Split by custom page ranges or burst every page to ZIP.
+- [Remove Pages](/tools/remove-pages): Visually pick and delete unwanted PDF pages.
+- [Extract Pages](/tools/extract-pages): Save selected PDF pages into a brand-new document.
+- [Reorder & Rotate](/tools/reorder-rotate): Rearrange stacks and rotate individual pages 90°.
+- [Compress PDF](/tools/compress-pdf): Shrink file size with Light, Balanced, Strong, or Grayscale presets.
+- [Delete Blank Pages](/tools/remove-blank-pages): Automatically detect and remove blank scanned sheets.
+- [Trim Empty Space](/tools/crop-whitespace): Auto-crop white margins and collapse empty vertical gaps.
+
+### Edit, Security & Markup
+- [Edit PDF Studio](/editor): Edit existing text in place, clean space, sign, and redact.
+- [Watermark PDF](/tools/watermark-pdf): Stamp single or tiled diagonal watermarks with live preview.
+- [Page Numbers & Bates](/tools/page-numbers): Stamp custom page numbering and positions.
+- [Header & Footer](/tools/header-footer): Add dynamic running titles, dates, and page counts.
+- [Sign PDF](/tools/sign-pdf): Draw, type, or upload reusable signatures.
+- [Redact PDF](/tools/redact-pdf): Permanently black out sensitive data with safe rasterization.
+- [Metadata Editor](/tools/metadata-editor): Inspect, update, or wipe hidden PDF metadata tags.
+- [Flatten PDF](/tools/flatten-pdf): Lock interactive form fields and annotations permanently.
+- [Compare PDFs](/tools/compare-pdfs): Side-by-side line diff of two PDF versions.
+- [Grayscale PDF](/tools/grayscale-pdf): Convert color documents to ink-saving black and white.
+- [Repair / Rewrite PDF](/tools/repair-pdf): Rebuild clean, normalized PDF object tables.
+
+### Convert to PDF
+- [Images to PDF](/tools/images-to-pdf): Convert JPG, PNG, and WebP photos into A4/Letter/Fit PDF.
+- [Markdown / Text to PDF](/tools/text-to-pdf): Export formatted text and Markdown as paginated vector PDF.
+- [CSV / JSON to PDF Table](/tools/csv-to-pdf): Turn CSV or JSON data into styled PDF report tables.
+- [Invoice Generator](/tools/invoice-generator): Create itemized PDF invoices with automatic tax and totals.
+
+### Convert from PDF
+- [PDF to Images](/tools/pdf-to-images): Render crisp PNG, JPG, or WebP pages up to 3× as ZIP.
+- [PDF to Text / Markdown](/tools/pdf-to-text): Extract selectable text page by page.
+- [PDF / Image to Text (OCR)](/tools/image-to-text): Extract text from images, scans, and PDFs preserving exact font sizes, gaps, columns, and alignment.
+- [PDF to HTML](/tools/pdf-to-html): Export structured semantic HTML markup.
+- [Page Contact Sheet](/tools/contact-sheet): Pack 2×2 or 3×3 pages onto printable overview sheets.
+
+### File Utilities
+- [Batch File Renamer](/tools/batch-renamer): Bulk rename files with rules, counters, and dates.
+- [Image Compressor & Resizer](/tools/image-optimizer): Batch resize and convert PNG/JPG/WebP to ZIP.
+- [QR Code Studio](/tools/qr-generator): Generate permanent vector SVG/PNG QR codes.
+- [ZIP Archive Studio](/tools/zip-studio): Create and extract ZIP archives locally.
+- [File & Duplicate Inspector](/tools/file-inspector): Compute SHA-256 hashes and detect duplicates.
+- [AI Summarize & Rename](/tools/ai-assistant): Fast document summaries, translation, entity extraction, and filename suggestions.
+
+## Pricing & Privacy
+- Price: $0 free forever, zero signup, zero watermarks, zero daily limits.
+- Architecture: Local-first browser processing; text is sent to AI only when the user explicitly clicks an AI action.

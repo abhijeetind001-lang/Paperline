@@ -1,0 +1,24 @@
+{
+  "name": "Paperline — Free PDF Editor, AI Workflows & File Tools",
+  "short_name": "Paperline",
+  "description": "Edit PDF text in place, remove empty space, redact sensitive data, merge, compress, and run AI document workflows free in your browser. Zero signup.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#101230",
+  "theme_color": "#101230",
+  "categories": ["productivity", "utilities", "business"],
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='192' y2='192' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%234F46E5'/%3E%3Cstop offset='100%25' stop-color='%237C3AED'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='48' fill='url(%23g)'/%3E%3Cpath d='M62 48a10 10 0 0 1 10-10h36l31 31v75a10 10 0 0 1-10 10H72a10 10 0 0 1-10-10V48Z' fill='white'/%3E%3Cpath d='M108 38v24a7 7 0 0 0 7 7h24l-31-31Z' fill='%23C7D2FE'/%3E%3Crect x='79' y='89' width='43' height='9.5' rx='4.75' fill='%234F46E5'/%3E%3Crect x='79' y='109' width='43' height='9.5' rx='4.75' fill='%23818CF8'/%3E%3Crect x='79' y='129' width='26' height='9.5' rx='4.75' fill='%237C3AED'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    { "name": "Edit PDF Studio", "short_name": "Edit PDF", "url": "/editor" },
+    { "name": "AI Workflow Builder", "short_name": "AI Workflows", "url": "/workflows" },
+    { "name": "All 35 Tools", "short_name": "All Tools", "url": "/tools" }
+  ]
+}
